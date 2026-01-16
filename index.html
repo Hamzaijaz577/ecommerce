@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyStore</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      .product-card {
+  background-color: white;
+  border-radius: 15px;
+  padding: 15px;
+  width: 23%;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.product-card h5 {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.product-card p {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.product-card .price {
+  font-weight: bold;
+  color: green;
+  margin-bottom: 10px;
+}
+
+.product-card button {
+  background-color: #0d6efd;
+  border: none;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: background 0.3s ease;
+}
+
+.product-card button:hover {
+  background-color: #0b5ed7;
+}
+
+/* Flex wrap for responsive layout */
+#container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+      /* Reset & base */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        font-family: system-ui, sans-serif;
+      }
+
+      /* Navbar */
+      .navbar {
+        z-index: 10;
+      }
+
+      /* Hero section */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("https://assets.codepen.io/2585/sean-pollock-PhYq704ffdA-unsplash.jpg")
+            no-repeat center center/cover;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        padding: 0 1rem;
+      }
+
+      .hero h1 {
+        max-inline-size: 25ch;
+        font-size: clamp(2rem, 5vw, 5rem);
+        margin-inline: auto;
+        color: white;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+      }
+
+      .hero p {
+        max-inline-size: 60ch;
+        font-size: 1.25rem;
+        font-weight: 300;
+        margin-inline: auto;
+        color: hsl(0 0% 90%);
+      }
+      .product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow sticky-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">MyStore</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+          
+            <li class="nav-item ms-3">
+             <a href="cart.html" id="display" class="text-white">🛒 0</a>
+
+              <!-- Static cart count -->
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Latest smartphones with best performance and camera quality</h1>
+      <p>
+        Devices that make life easier, from staying connected and productive to
+        tracking fitness and simplifying daily chores.
+      </p>
+    </section>
+         <div id="products" class="products"></div>
+    <div id="container" style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 23px; margin-left: 23px;"></div>
+        <footer style="text-align: center; padding: 20px; background-color: black; color: rgb(241, 234, 234); margin-top: 50px;">
+  Copyright © 2004-2026 OPPO. All rights reserved.
+</footer>
+
+    </header>
+    <script>
+        const container = document.getElementById("container")
+        const productt = [
+            {id : 1 , image: "and.jpg", product: "mobile", price : "Rs122", description : "best product of the mobile squad"},
+             {id : 2 , image: "iphone.jpg", product: "iphone", price : "Rs122", description : "best product of the mobile squad"},
+              {id : 3 , image: "laptop.jpg", product: "laptop", price : "Rs122", description : "best product of the mobile squad" },
+               {id : 4 , image: "download.jpg", product: "smartwatch", price : "Rs122", description : "best product of the mobile squad"},
+               
+        ];
+       
+for(let a = 0; a < productt.length; a++){
+  const b = document.createElement("div")
+  b.className = "product-card"; // CSS hover effect
+  b.style.width = "23%";
+  b.style.marginRight= "2"
+  b.style.borderRadius = "10px";
+  b.style.padding = "10px";
+  b.style.backgroundColor = "gr";
+  b.style.boxSizing = "border-box";
+  b.style.marginBottom = "15px";
+  b.style.boxShadow = "0 2px 5px rgba(0,0,0,0.2)";
+
+  b.innerHTML = `
+    <img src="${productt[a].image}" style="width:100%; border-radius:10px;">
+    <h5>${productt[a].product}</h5>
+    <p>${productt[a].description}</p>
+    <p style="font-weight:bold; color:green;">${productt[a].price}</p>
+    <button onclick="increment(${productt[a].id})">Add to cart</button>
+  `
+
+  container.appendChild(b);
+}
+   
+
+ let cart = [];
+
+function increment(id){
+    // direct product object push
+    cart.push(productt[id - 1]); // id 1 se start ho rahi hai, array index 0 se
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCart();
+}
+
+
+function updateCart() {
+  if(cart.length === 0){
+      document.getElementById("display").innerHTML = "🛒 0";
+      return;
+  }
+
+
+
+  document.getElementById("display").innerHTML = 
+    "🛒 " + cart.length + 
+    " <img src='" + lastProduct.image + "' style='width:20px; margin-left:5px;'/> " +
+    lastProduct.description;
+}
+
+
+    </script>
+  </body>
+</html>
